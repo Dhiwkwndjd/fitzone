@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitZone — фитнес-клуб</title>
+
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115044076', 'ym');
+
+    ym(115044076, 'init', {webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115044076" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: #f2f2f2;
+      background: #111214;
+      line-height: 1.5;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 72px 0; }
+    h2 { font-size: 32px; margin-bottom: 10px; }
+    .section-sub { color: #9a9ca3; margin-bottom: 36px; }
+    .accent { color: #c6ff3d; }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.9; }
+    .btn-main { background: #c6ff3d; color: #111214; }
+    .btn-outline { background: transparent; color: #f2f2f2; border: 2px solid #3a3c42; }
+    .btn-whatsapp { background: #25d366; color: #fff; }
+
+
+    .header { border-bottom: 1px solid #23252a; }
+    .header .container { display: flex; justify-content: space-between; align-items: center; height: 68px; }
+    .logo { font-size: 24px; font-weight: 800; letter-spacing: 1px; }
+    .nav a { margin-left: 24px; color: #9a9ca3; text-decoration: none; }
+    .nav a:hover { color: #f2f2f2; }
+    .header-phone { color: #f2f2f2; text-decoration: none; font-weight: 600; }
+
+    .hero { padding: 96px 0; background: radial-gradient(circle at 80% 20%, #2a3a10 0%, #111214 55%); }
+    .hero h1 { font-size: 52px; line-height: 1.1; max-width: 640px; margin-bottom: 18px; }
+    .hero p { font-size: 18px; color: #b5b7bd; max-width: 520px; margin-bottom: 30px; }
+    .hero-stats { display: flex; gap: 40px; margin-top: 48px; }
+    .stat b { display: block; font-size: 28px; color: #c6ff3d; }
+    .stat span { color: #9a9ca3; font-size: 14px; }
+
+    .tariffs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .tariff {
+      background: #1a1b1f; border: 1px solid #2a2c31; border-radius: 16px;
+      padding: 28px; display: flex; flex-direction: column;
+    }
+    .tariff.popular { border-color: #c6ff3d; }
+    .tariff-label { font-size: 13px; color: #c6ff3d; font-weight: 700; margin-bottom: 8px; min-height: 20px; }
+    .tariff h3 { font-size: 22px; margin-bottom: 6px; }
+    .tariff-price { font-size: 30px; font-weight: 800; margin-bottom: 4px; }
+    .tariff-period { color: #9a9ca3; margin-bottom: 18px; }
+    .tariff ul { list-style: none; margin-bottom: 24px; flex: 1; }
+    .tariff li { padding: 6px 0; color: #b5b7bd; border-bottom: 1px solid #23252a; }
+    .tariff .btn { text-align: center; }
+
+    .contacts { background: #17181b; }
+    .contacts .container { display: flex; justify-content: space-between; align-items: center; gap: 32px; }
+    .contact-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .signup { text-align: center; }
+    .signup-form { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .signup-form input {
+      width: 260px; padding: 14px 16px;
+      background: #1a1b1f; color: #f2f2f2;
+      border: 1px solid #2a2c31; border-radius: 10px; font-size: 16px;
+    }
+    .signup-form input:focus { outline: 2px solid #c6ff3d; border-color: transparent; }
+    .thanks { display: none; font-size: 20px; font-weight: 700; color: #c6ff3d; }
+
+    .footer { padding: 24px 0; text-align: center; color: #6c6e75; font-size: 14px; border-top: 1px solid #23252a; }
+
+    @media (max-width: 760px) {
+      .nav { display: none; }
+      .hero h1 { font-size: 36px; }
+      .hero-stats { gap: 24px; }
+      .tariffs-grid { grid-template-columns: 1fr; }
+      .contacts .container { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <div class="logo">FIT<span class="accent">ZONE</span></div>
+      <nav class="nav">
+        <a href="#tariffs">Абонементы</a>
+        <a href="#contacts">Контакты</a>
+        <a href="#signup">Запись</a>
+      </nav>
+      <a href="tel:+77000000000" class="header-phone" id="phone-link">+7 700 000 00 00</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Тренируйся <span class="accent">рядом с домом</span>, а не когда-нибудь</h1>
+      <p>Тренажёрный зал, групповые занятия и тренеры, которые помогут начать с нуля. Первая тренировка — бесплатно.</p>
+      <a href="#signup" class="btn btn-main" id="trial-btn">Записаться на пробную тренировку</a>
+      <div class="hero-stats">
+        <div class="stat"><b>06:00–23:00</b><span>каждый день</span></div>
+        <div class="stat"><b>12</b><span>тренеров</span></div>
+        <div class="stat"><b>30+</b><span>групповых занятий в неделю</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tariffs">
+    <div class="container">
+      <h2>Абонементы</h2>
+      <p class="section-sub">Цена за месяц. Можно заморозить на время сессии.</p>
+      <div class="tariffs-grid">
+        <div class="tariff">
+          <div class="tariff-label"></div>
+          <h3>Студент</h3>
+          <div class="tariff-price">7 900 ₸</div>
+          <div class="tariff-period">в месяц, по студенческому</div>
+          <ul>
+            <li>Зал с 06:00 до 16:00</li>
+            <li>Групповые занятия</li>
+            <li>Заморозка на 14 дней</li>
+          </ul>
+          <button class="btn btn-outline tariff-btn" data-tariff="student">Выбрать</button>
+        </div>
+        <div class="tariff popular">
+          <div class="tariff-label">Чаще всего выбирают</div>
+          <h3>Безлимит</h3>
+          <div class="tariff-price">14 900 ₸</div>
+          <div class="tariff-period">в месяц</div>
+          <ul>
+            <li>Зал в любое время</li>
+            <li>Групповые занятия</li>
+            <li>1 тренировка с тренером</li>
+          </ul>
+          <button class="btn btn-main tariff-btn" data-tariff="unlimited">Выбрать</button>
+        </div>
+        <div class="tariff">
+          <div class="tariff-label"></div>
+          <h3>Утро</h3>
+          <div class="tariff-price">9 900 ₸</div>
+          <div class="tariff-period">в месяц</div>
+          <ul>
+            <li>Зал с 06:00 до 12:00</li>
+            <li>Групповые занятия утром</li>
+            <li>Заморозка на 7 дней</li>
+          </ul>
+          <button class="btn btn-outline tariff-btn" data-tariff="morning">Выбрать</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacts" id="contacts">
+    <div class="container">
+      <div>
+        <h2>Остались вопросы?</h2>
+        <p class="section-sub">Ответим в WhatsApp за 5 минут или позвоните администратору.</p>
+      </div>
+      <div class="contact-buttons">
+        <a href="https://wa.me/" target="_blank" class="btn btn-whatsapp" id="whatsapp-btn">Написать в WhatsApp</a>
+        <a href="tel:+77000000000" class="btn btn-outline" id="call-btn">Позвонить</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="signup" id="signup">
+    <div class="container">
+      <h2>Запись на пробную тренировку</h2>
+      <p class="section-sub">Оставьте имя и телефон — администратор перезвонит и подберёт время</p>
+      <form class="signup-form" id="signup-form">
+        <input type="text" id="name-input" placeholder="Имя" required>
+        <input type="tel" id="phone-input" placeholder="+7 ___ ___ __ __" required>
+        <button type="submit" class="btn btn-main">Записаться</button>
+      </form>
+      <p class="thanks" id="thanks">Готово! Администратор перезвонит в течение часа.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">FitZone · учебный проект</div>
+  </footer>
+
+  <script>
+    function trackEvent(name, params = {}) {
+      console.log('Метрика:', name, params);
+      if (typeof ym === 'function') {
+        ym(115044076, 'reachGoal', name, params);
+      }
+    }
+
+    document.getElementById('trial-btn').addEventListener('click', () => {
+      trackEvent('try_click');
+    });
+
+    document.getElementById('whatsapp-btn').addEventListener('click', () => {
+      trackEvent('whatsapp_click');
+    });
+
+    document.getElementById('phone-link').addEventListener('click', () => {
+      trackEvent('call_click', { place: 'header' });
+    });
+    document.getElementById('call-btn').addEventListener('click', () => {
+      trackEvent('call_click', { place: 'contacts' });
+    });
+
+    const form = document.getElementById('signup-form');
+    const thanks = document.getElementById('thanks');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      form.style.display = 'none';
+      thanks.style.display = 'block';
+      trackEvent('signup_submit');
+    });
+
+    document.querySelectorAll('.tariff-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        trackEvent('tariff_select', { tariff: button.dataset.tariff });
+        document.getElementById('signup').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
